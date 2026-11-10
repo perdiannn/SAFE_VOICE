@@ -31,7 +31,7 @@ layout_start('Laporan masuk');
 <div class="pagehead">
     <div>
         <h1>
-            <?= $darurat ? 'Laporan darurat' : 'Laporan masuk' ?>
+            <?= $darurat ? 'Laporan Darurat' : 'Laporan Masuk' ?>
         </h1>
         <p class="muted">
             Diurutkan dari urgensi tertinggi.

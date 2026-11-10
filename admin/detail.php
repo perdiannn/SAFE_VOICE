@@ -68,23 +68,31 @@ $lembaga = PihakBerwenang::semua();
 // 4. TAMPILAN HALAMAN DETAIL LAPORAN
 layout_start($l['kode_laporan']);
 ?>
+<div class="report-detail-page">
 <!-- HEADER DETAIL LAPORAN -->
 <div class="pagehead">
     <div>
+        <a href="<?= e(url('admin/laporan.php')) ?>">
+            Kembali ke daftar
+        </a>
         <h1><?= e($l['kode_laporan']) ?></h1>
-        <p>
-            <?= badge($l['tingkat_urgensi']) ?>
-            <?= badge($l['status']) ?>
+        <div class="detail-status-summary" aria-label="Ringkasan kondisi laporan">
+            <span class="detail-status-item urgency-item">
+                <span class="detail-status-label">Urgensi</span>
+                <?= badge($l['tingkat_urgensi']) ?>
+            </span>
+            <span class="detail-status-item status-item">
+                <span class="detail-status-label">Status</span>
+                <?= badge($l['status']) ?>
+            </span>
             <?php if ($l['kondisi_bahaya']): ?>
-                <span class="badge badge-darurat">
-                    Pelapor menandai kondisi bahaya
+                <span class="detail-status-item danger-flag-item">
+                    <span class="detail-status-label">Peringatan</span>
+                    <span class="badge badge-darurat">Pelapor menandai kondisi bahaya</span>
                 </span>
             <?php endif; ?>
-        </p>
+        </div>
     </div>
-    <a href="<?= e(url('admin/laporan.php')) ?>">
-        Kembali ke daftar
-    </a>
 </div>
 
 <!-- PESAN ERROR -->
@@ -297,6 +305,7 @@ layout_start($l['kode_laporan']);
 </div>
 
 <!-- AKHIR HALAMAN -->
+</div>
 <?php
 layout_end();
 ?>

@@ -17,7 +17,7 @@ function layout_start(string $title, string $width = ''): void
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e(url('assets/css/safevoice.css?v=header20261110')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/safevoice.css?v=admin-table-mobile20261110')) ?>">
   </head>
 
   <body class="theme-<?= $theme ?>">
@@ -25,7 +25,12 @@ function layout_start(string $title, string $width = ''): void
       <header class="topbar">
         <div class="wrap">
           <a class="brand" href="<?= e(url('index.php')) ?>">SAFE VOICE</a>
-          <nav><a href="<?= e(url('kontak.php')) ?>">Kontak darurat</a><a href="<?= e(url('lacak.php')) ?>">Lacak laporan</a>
+          <button class="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="public-navigation">
+            <span></span><span></span><span></span>
+          </button>
+          <nav id="public-navigation">
+            <a href="<?= e(url('kontak.php')) ?>">Kontak darurat</a>
+            <a href="<?= e(url('lacak.php')) ?>">Lacak laporan</a>
             <a href="<?= e(url('login.php')) ?>">Masuk</a>
           </nav>
         </div>
@@ -35,19 +40,24 @@ function layout_start(string $title, string $width = ''): void
         <div class="shell">
           <aside class="side">
             <a class="brand" href="<?= e(url(home_for($u))) ?>">SAFE VOICE</a>
+            <button class="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="account-navigation">
+              <span></span><span></span><span></span>
+            </button>
             <div class="role"><?= e($u['nama']) ?> (<?= $theme === 'admin' ? 'Admin' : 'Pelapor' ?>)</div>
-            <?php if ($theme === 'admin'): $dar = ($_GET['urgensi'] ?? '') === 'Darurat'; ?>
-              <a href="<?= e(url('admin/dashboard.php')) ?>" class="<?= $on('dashboard.php') ?>">Dashboard</a>
-              <a href="<?= e(url('admin/laporan.php')) ?>" class="<?= ($cur === 'laporan.php' || $cur === 'detail.php') && !$dar ? 'on' : '' ?>">Laporan masuk</a>
-              <a href="<?= e(url('admin/laporan.php?urgensi=Darurat')) ?>" class="<?= $cur === 'laporan.php' && $dar ? 'on' : '' ?>">Laporan darurat</a>
-            <?php else: ?>
-              <a href="<?= e(url('pelapor/riwayat.php')) ?>" class="<?= in_array($cur, ['riwayat.php', 'detail.php']) ? 'on' : '' ?>">Riwayat laporan</a>
-              <a href="<?= e(url('lapor.php')) ?>" class="<?= $on('lapor.php') ?>">Buat laporan</a>
-              <a href="<?= e(url('kontak.php')) ?>" class="<?= $on('kontak.php') ?>">Kontak darurat</a>
-              <a href="<?= e(url('lacak.php')) ?>" class="<?= $on('lacak.php') ?>">Lacak dengan kode</a>
-            <?php endif; ?>
+            <div class="account-navigation" id="account-navigation">
+              <?php if ($theme === 'admin'): $dar = ($_GET['urgensi'] ?? '') === 'Darurat'; ?>
+                <a href="<?= e(url('admin/dashboard.php')) ?>" class="<?= $on('dashboard.php') ?>">Dashboard</a>
+                <a href="<?= e(url('admin/laporan.php')) ?>" class="<?= ($cur === 'laporan.php' || $cur === 'detail.php') && !$dar ? 'on' : '' ?>">Laporan Masuk</a>
+                <a href="<?= e(url('admin/laporan.php?urgensi=Darurat')) ?>" class="<?= $cur === 'laporan.php' && $dar ? 'on' : '' ?>">Laporan Darurat</a>
+              <?php else: ?>
+                <a href="<?= e(url('pelapor/riwayat.php')) ?>" class="<?= in_array($cur, ['riwayat.php', 'detail.php']) ? 'on' : '' ?>">Riwayat Laporan</a>
+                <a href="<?= e(url('lapor.php')) ?>" class="<?= $on('lapor.php') ?>">Buat Laporan</a>
+                <a href="<?= e(url('kontak.php')) ?>" class="<?= $on('kontak.php') ?>">Kontak Darurat</a>
+                <a href="<?= e(url('lacak.php')) ?>" class="<?= $on('lacak.php') ?>">Lacak dengan Kode</a>
+              <?php endif; ?>
+              <form method="POST" action="<?= e(url('logout.php')) ?>"><?= csrf_field() ?><button>Keluar</button></form>
+            </div>
             <div class="grow"></div>
-            <form method="POST" action="<?= e(url('logout.php')) ?>"><?= csrf_field() ?><button>Keluar</button></form>
           </aside>
           <main class="main">
         <?php endif;
@@ -61,5 +71,31 @@ function layout_start(string $title, string $width = ''): void
       echo $width ? '</div>' : '';
       if (!current_user()) echo '</main><footer class="foot">SAFE VOICE - Sistem Informasi Pengaduan KDRT. Bila Anda dalam bahaya langsung, hubungi 110 atau 129.</footer>';
       else echo '</main></div>';
+      echo '<script>
+        document.querySelectorAll(".mobile-menu-toggle").forEach(function (toggle) {
+          toggle.addEventListener("click", function () {
+            var targetId = toggle.getAttribute("aria-controls");
+            var target = document.getElementById(targetId);
+            if (!target) return;
+            var isOpen = toggle.getAttribute("aria-expanded") === "true";
+            toggle.setAttribute("aria-expanded", String(!isOpen));
+            toggle.setAttribute("aria-label", isOpen ? "Buka menu navigasi" : "Tutup menu navigasi");
+            var container = toggle.closest(".topbar, .side");
+            if (container) container.classList.toggle("menu-open", !isOpen);
+          });
+        });
+        document.querySelectorAll(".topbar nav a, .account-navigation a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            var container = link.closest(".topbar, .side");
+            if (!container) return;
+            container.classList.remove("menu-open");
+            var toggle = container.querySelector(".mobile-menu-toggle");
+            if (toggle) {
+              toggle.setAttribute("aria-expanded", "false");
+              toggle.setAttribute("aria-label", "Buka menu navigasi");
+            }
+          });
+        });
+      </script>';
       echo '</body></html>';
     }

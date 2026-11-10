@@ -63,7 +63,7 @@ layout_start('Dashboard'); ?>
 </div>
 <?php if ($s['darurat']): ?>
   <div class="alertbox mb">
-    <h3>Laporan darurat yang perlu diprioritaskan</h3>
+    <h3>Laporan Darurat yang perlu diprioritaskan</h3>
     <div class="tablewrap">
       <table>
         <tbody>
