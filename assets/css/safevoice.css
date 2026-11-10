@@ -1330,3 +1330,388 @@ table td a,
     align-items: stretch;
   }
 }
+
+
+/* ==========================================================
+   SAFE VOICE - MOBILE RESPONSIVE OVERRIDES
+   Ditambahkan untuk memastikan halaman publik, admin, dan
+   pelapor nyaman digunakan pada layar sentuh.
+   ========================================================== */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+img, video, canvas, iframe {
+  max-width: 100%;
+}
+
+input, select, textarea, button {
+  max-width: 100%;
+}
+
+input, select, textarea {
+  min-width: 0;
+}
+
+.tablewrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tablewrap table {
+  min-width: 600px;
+}
+
+/* Tablet dan layar kecil: panel navigasi berpindah ke atas konten. */
+@media (max-width: 860px) {
+  .shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .side {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    padding: 14px;
+  }
+
+  .side .brand,
+  .side .role,
+  .side .grow,
+  .side form {
+    grid-column: 1 / -1;
+  }
+
+  .side .brand {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .side .role {
+    display: block;
+    margin: 0 0 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .side .grow {
+    display: none;
+  }
+
+  .side > a:not(.brand) {
+    display: flex;
+    min-width: 0;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 8px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .side form {
+    width: 100%;
+    margin-top: 2px;
+  }
+
+  .side form button {
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .main {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 16px;
+  }
+
+  .g2, .g3, .g4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagehead {
+    align-items: flex-start;
+  }
+
+  .chart-container {
+    max-width: 100%;
+  }
+}
+
+/* Smartphone */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: clamp(1.45rem, 6vw, 1.8rem);
+    overflow-wrap: anywhere;
+  }
+
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.05rem; }
+
+  .wrap {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* Navigasi publik menjadi dua kolom, bukan menu desktop yang dipaksakan. */
+  .topbar .wrap {
+    display: flex;
+    height: auto;
+    min-height: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .topbar .brand {
+    display: block;
+    width: 100%;
+    font-size: 1.2rem;
+  }
+
+  .topbar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .topbar nav a {
+    display: flex;
+    min-width: 0;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 8px;
+    font-size: 0.88rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .main {
+    padding: 16px 12px;
+  }
+
+  .card {
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .pagehead {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .pagehead > a.btn,
+  .pagehead > button,
+  .pagehead > .btn {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+
+  /* Tap targets are large enough for touch interaction. */
+  button, input[type="button"], input[type="submit"],
+  input[type="reset"], .btn {
+    min-height: 44px;
+  }
+
+  label {
+    margin-top: 12px;
+  }
+
+  input[type="text"], input[type="email"], input[type="password"],
+  input[type="date"], input[type="datetime-local"], input[type="search"],
+  input[type="number"], input[type="file"], select, textarea {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  textarea {
+    min-height: 120px;
+  }
+
+  /* Filter form and date ranges stack vertically. */
+  .main form.card .grid,
+  .main .pagehead form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .main form.card [style*="display: flex"] {
+    flex-wrap: wrap;
+  }
+
+  .tablewrap table {
+    min-width: 600px;
+  }
+
+  th, td {
+    padding: 9px 10px;
+  }
+
+  .home-hero {
+    padding: 32px 0 28px;
+  }
+
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(1.9rem, 8vw, 2.3rem);
+  }
+
+  .home-hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .home-hero-actions .btn {
+    width: 100%;
+  }
+
+  .home-hero-art img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+  }
+
+  .home-section {
+    padding: 32px 0;
+  }
+
+  .home-service-grid,
+  .home-education-grid,
+  .home-process-grid,
+  .home-emergency-heading,
+  .home-tracking-grid,
+  .home-final-cta-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-final-cta-inner > div {
+    padding-left: 0;
+  }
+
+  .home-emergency-heading .btn,
+  .home-final-cta .btn {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .chart-card {
+    overflow: hidden;
+  }
+
+  .chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .foot {
+    padding: 20px 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .side {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .side .brand,
+  .side .role,
+  .side .grow,
+  .side form {
+    grid-column: 1;
+  }
+
+  .side > a:not(.brand) {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .main {
+    padding: 12px 8px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+}
+
+
+/* Header mobile: tombol navigasi sejajar dalam satu baris */
+@media (max-width: 640px) {
+  .topbar .wrap {
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .topbar .brand {
+    width: auto;
+    flex: 0 0 100%;
+    line-height: 1.2;
+  }
+
+  .topbar nav {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 7px;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 3px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .topbar nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar nav a {
+    flex: 0 0 auto;
+    min-height: 40px;
+    white-space: nowrap;
+    padding: 8px 11px;
+    font-size: 0.82rem;
+    overflow-wrap: normal;
+  }
+}

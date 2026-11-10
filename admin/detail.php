@@ -99,6 +99,7 @@ layout_start($l['kode_laporan']);
     <!-- KOLOM KIRI: DETAIL LAPORAN -->
     <div class="card">
         <h3>Detail laporan</h3>
+        <div class="tablewrap">
         <table>
             <tbody>
                 <tr>
@@ -160,6 +161,7 @@ layout_start($l['kode_laporan']);
                 </tr>
             </tbody>
         </table>
+        </div>
 
         <!-- KRONOLOGI KEJADIAN -->
         <h3 class="mt">Kronologi</h3>

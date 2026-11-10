@@ -17,7 +17,7 @@ function layout_start(string $title, string $width = ''): void
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e(url('assets/css/safevoice.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/safevoice.css?v=header20261110')) ?>">
   </head>
 
   <body class="theme-<?= $theme ?>">
