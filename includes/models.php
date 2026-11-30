@@ -93,6 +93,10 @@ class Laporan
         foreach (['nama_pelapor', 'kontak_pelapor', 'identitas_korban', 'identitas_pelaku'] as $k) $r[$k] = dec($r[$k]);
         return $r;
     }
+    public static function dekripsiBaris(array $r): array
+    {
+        return self::dekripsi($r);
+    }
     public static function riwayat(int $id): array
     {
         $st = db()->prepare('SELECT r.*, u.nama AS nama_user FROM riwayat_status r LEFT JOIN users u ON u.id_user=r.id_user WHERE r.id_laporan=? ORDER BY r.created_at, r.id_riwayat_status');
@@ -254,6 +258,19 @@ class BuktiPendukung
         $st->execute([$id]);
         return $st->fetchAll();
     }
+    public static function byLaporanIds(array $ids): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        if (!$ids) return [];
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+        $st = db()->prepare("SELECT * FROM bukti_pendukung WHERE id_laporan IN ($placeholders) ORDER BY id_bukti");
+        $st->execute($ids);
+        $grouped = [];
+        foreach ($st->fetchAll() as $row) {
+            $grouped[(int) $row['id_laporan']][] = $row;
+        }
+        return $grouped;
+    }
 }
 
 class PihakBerwenang
@@ -262,15 +279,88 @@ class PihakBerwenang
     {
         return db()->query('SELECT * FROM pihak_berwenang ORDER BY nama_lembaga')->fetchAll();
     }
+    public static function find(int $id): ?array
+    {
+        $st = db()->prepare('SELECT * FROM pihak_berwenang WHERE id_lembaga=?');
+        $st->execute([$id]);
+        return $st->fetch() ?: null;
+    }
+    public static function semuaDenganJumlah(): array
+    {
+        return db()->query('SELECT b.id_lembaga, b.nama_lembaga, b.kontak, COUNT(p.id_penerusan) AS jumlah_diteruskan FROM pihak_berwenang b LEFT JOIN penerusan_laporan p ON p.id_lembaga=b.id_lembaga GROUP BY b.id_lembaga, b.nama_lembaga, b.kontak ORDER BY b.nama_lembaga')->fetchAll();
+    }
 }
 
 class PenerusanLaporan
 {
     public static function byLaporan(int $id): array
     {
-        $st = db()->prepare('SELECT p.*, b.nama_lembaga FROM penerusan_laporan p JOIN pihak_berwenang b ON b.id_lembaga=p.id_lembaga WHERE p.id_laporan=? ORDER BY p.waktu_diteruskan');
+        $st = db()->prepare('SELECT p.*, b.nama_lembaga, b.kontak, u.nama AS nama_admin FROM penerusan_laporan p JOIN pihak_berwenang b ON b.id_lembaga=p.id_lembaga LEFT JOIN users u ON u.id_user=p.id_user WHERE p.id_laporan=? ORDER BY p.waktu_diteruskan');
         $st->execute([$id]);
         return $st->fetchAll();
+    }
+    public static function find(int $idPenerusan): ?array
+    {
+        $st = db()->prepare('SELECT p.*, b.nama_lembaga, b.kontak, u.nama AS nama_admin FROM penerusan_laporan p JOIN pihak_berwenang b ON b.id_lembaga=p.id_lembaga LEFT JOIN users u ON u.id_user=p.id_user WHERE p.id_penerusan=?');
+        $st->execute([$idPenerusan]);
+        return $st->fetch() ?: null;
+    }
+    public static function findByLaporanDanLembaga(int $idLaporan, int $idLembaga): ?array
+    {
+        $st = db()->prepare('SELECT p.*, b.nama_lembaga, b.kontak, u.nama AS nama_admin FROM penerusan_laporan p JOIN pihak_berwenang b ON b.id_lembaga=p.id_lembaga LEFT JOIN users u ON u.id_user=p.id_user WHERE p.id_laporan=? AND p.id_lembaga=? ORDER BY p.waktu_diteruskan DESC LIMIT 1');
+        $st->execute([$idLaporan, $idLembaga]);
+        return $st->fetch() ?: null;
+    }
+    /** daftarUntukCetak(): ambil daftar laporan yang sudah diteruskan beserta detailnya */
+    public static function daftarUntukCetak(array $f = []): array
+    {
+        $w = [];
+        $p = [];
+        if (!empty($f['id_lembaga'])) {
+            $w[] = 'p.id_lembaga=?';
+            $p[] = (int) $f['id_lembaga'];
+        }
+        if (!empty($f['id_laporan'])) {
+            $w[] = 'p.id_laporan=?';
+            $p[] = (int) $f['id_laporan'];
+        }
+        if (!empty($f['dari'])) {
+            $w[] = 'DATE(p.waktu_diteruskan)>=?';
+            $p[] = $f['dari'];
+        }
+        if (!empty($f['sampai'])) {
+            $w[] = 'DATE(p.waktu_diteruskan)<=?';
+            $p[] = $f['sampai'];
+        }
+        if (!empty($f['urgensi'])) {
+            $w[] = 'l.tingkat_urgensi=?';
+            $p[] = $f['urgensi'];
+        }
+        if (!empty($f['q'])) {
+            $w[] = '(l.kode_laporan LIKE ? OR l.lokasi LIKE ? OR l.wilayah LIKE ? OR l.kronologi LIKE ?)';
+            $q = '%' . $f['q'] . '%';
+            array_push($p, $q, $q, $q, $q);
+        }
+        $where = $w ? 'WHERE ' . implode(' AND ', $w) : '';
+        $sql = "SELECT p.id_penerusan, p.id_laporan, p.id_lembaga, p.waktu_diteruskan,
+                       b.nama_lembaga, b.kontak AS kontak_lembaga,
+                       ua.nama AS nama_admin,
+                       up.nama AS nama_akun, up.email AS email_akun,
+                       l.*
+                FROM penerusan_laporan p
+                JOIN laporan l ON l.id_laporan=p.id_laporan
+                JOIN pihak_berwenang b ON b.id_lembaga=p.id_lembaga
+                LEFT JOIN users ua ON ua.id_user=p.id_user
+                LEFT JOIN users up ON up.id_user=l.id_user
+                $where
+                ORDER BY p.waktu_diteruskan DESC, p.id_penerusan DESC";
+        $st = db()->prepare($sql);
+        $st->execute($p);
+        $rows = $st->fetchAll();
+        foreach ($rows as &$row) {
+            $row = Laporan::dekripsiBaris($row);
+        }
+        return $rows;
     }
     /** teruskan(): hanya laporan yang sudah diverifikasi admin */
     public static function teruskan(array $laporan, int $idLembaga, int $idAdmin): ?string

@@ -2244,3 +2244,618 @@ body.theme-admin .main .alertbox .tablewrap > table th {
     overflow-wrap: normal;
   }
 }
+
+/* =========================================================
+   PREVIEW & CETAK LAPORAN PIHAK BERWENANG
+   ========================================================= */
+.detail-forward-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.forward-history {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.forward-history-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.forward-print-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--primary-d);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.forward-print-link:hover {
+  background: var(--primary-d);
+  border-color: var(--primary-d);
+  color: #ffffff;
+}
+
+.print-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.print-switch-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.print-switch-field {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.print-switch-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.print-sheet {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.print-letterhead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #0f2f33;
+  margin-bottom: 18px;
+}
+
+.print-org {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #0f2f33;
+  letter-spacing: 0.4px;
+}
+
+.print-org-sub {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.print-doc-meta {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.print-title {
+  text-align: center;
+  font-size: 1.2rem;
+  letter-spacing: 0.3px;
+  margin: 0 0 16px;
+  color: #0f2f33;
+}
+
+.print-recipient {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  background: #f8fafc;
+  margin-bottom: 16px;
+}
+
+.print-recipient-name {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.print-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.print-intro {
+  margin: 0 0 16px;
+}
+
+.print-section-heading {
+  margin: 18px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.98rem;
+  color: #0f2f33;
+}
+
+.print-kv-table,
+.print-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.print-kv-table th,
+.print-kv-table td,
+.print-data-table th,
+.print-data-table td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.print-kv-table th {
+  width: 17%;
+  background: #f8fafc;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.print-data-table th {
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.print-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.print-rekap-table {
+  margin-bottom: 0;
+  min-width: 940px;
+}
+
+.print-rekap-table th,
+.print-rekap-table td {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid #eef2f6;
+  padding: 12px 14px;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  vertical-align: top;
+}
+
+.print-rekap-table th:last-child,
+.print-rekap-table td:last-child {
+  border-right: 0;
+}
+
+.print-rekap-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.print-rekap-table tbody tr:nth-child(even) {
+  background: #fafcfd;
+}
+
+.print-rekap-table tbody tr:hover {
+  background: #f3f9f8;
+}
+
+.print-rekap-table .col-no {
+  width: 44px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.print-rekap-table .col-kode {
+  width: 175px;
+}
+
+.print-rekap-table .col-lembaga {
+  width: 190px;
+}
+
+.print-rekap-table .col-waktu {
+  width: 165px;
+}
+
+.print-rekap-table .col-lokasi {
+  min-width: 210px;
+}
+
+.print-rekap-table .col-pihak {
+  min-width: 175px;
+}
+
+.print-rekap-table .col-status {
+  width: 145px;
+}
+
+.print-rekap-table .col-aksi {
+  width: 128px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.print-rekap-table .cell-code {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.print-rekap-table .cell-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.print-rekap-table .cell-sub {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.print-rekap-table .cell-wrap {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.print-rekap-table .cell-kv {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.print-rekap-table .cell-kv + .cell-kv {
+  margin-top: 4px;
+}
+
+.print-rekap-table .cell-kv-label {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.print-rekap-table .cell-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.print-rekap-table .print-row-btn {
+  white-space: nowrap;
+}
+
+.print-chronology {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+.print-detail-list {
+  display: grid;
+  gap: 18px;
+}
+
+.print-case-block {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  break-inside: avoid;
+}
+
+.print-case-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.print-case-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.print-chronology-inline {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.print-signatures {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: 26px;
+  padding-top: 12px;
+  break-inside: avoid;
+}
+
+.print-sign-box {
+  flex: 0 1 260px;
+  min-width: 190px;
+}
+
+.print-sign-left {
+  text-align: left;
+}
+
+.print-sign-right {
+  text-align: right;
+  margin-left: auto;
+}
+
+.print-sign-space {
+  height: 52px;
+}
+
+.print-sign-line {
+  font-size: 0.9rem;
+}
+
+@media screen and (max-width: 860px) {
+  .print-sheet {
+    padding: 16px;
+    overflow-x: auto;
+  }
+  .print-doc-meta {
+    text-align: left;
+  }
+  .print-meta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .print-kv-table th,
+  .print-kv-table td {
+    display: block;
+    width: 100%;
+  }
+  .print-signatures {
+    gap: 16px;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .print-signatures {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .print-sign-box {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 9mm 11mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9.5pt;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .side,
+  .topbar,
+  .foot,
+  .flash,
+  .no-print {
+    display: none !important;
+  }
+
+  .shell {
+    display: block !important;
+  }
+
+  .main {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  .print-sheet {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  /* Paksa 1 halaman utuh tanpa terpotong untuk detail 1 laporan */
+  .print-sheet-single {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sheet-single .print-letterhead {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .print-sheet-single .print-org {
+    font-size: 13.5pt;
+  }
+
+  .print-sheet-single .print-org-sub,
+  .print-sheet-single .print-doc-meta {
+    font-size: 8.2pt;
+    line-height: 1.35;
+  }
+
+  .print-sheet-single .print-title {
+    font-size: 11.5pt;
+    margin: 0 0 10px;
+  }
+
+  .print-sheet-single .print-recipient {
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-size: 8.8pt;
+  }
+
+  .print-sheet-single .print-recipient-name {
+    font-size: 10.5pt;
+  }
+
+  .print-sheet-single .print-intro {
+    margin: 0 0 8px;
+    font-size: 8.8pt;
+    line-height: 1.4;
+  }
+
+  .print-sheet-single .print-section-heading {
+    margin: 10px 0 5px;
+    padding-bottom: 2px;
+    font-size: 9.2pt;
+  }
+
+  .print-sheet-single .print-chronology {
+    padding: 7px 10px;
+    font-size: 8.6pt;
+    line-height: 1.4;
+  }
+
+  .print-sheet-single .print-kv-table,
+  .print-sheet-single .print-data-table {
+    margin-bottom: 6px;
+  }
+
+  .print-sheet-single .print-kv-table th,
+  .print-sheet-single .print-kv-table td,
+  .print-sheet-single .print-data-table th,
+  .print-sheet-single .print-data-table td {
+    padding: 4px 7px;
+    font-size: 8.4pt;
+    line-height: 1.32;
+  }
+
+  .print-sheet-single .print-signatures {
+    margin-top: 14px;
+    padding-top: 8px;
+  }
+
+  .print-sheet-single .print-sign-space {
+    height: 40px;
+  }
+
+  .print-kv-table th,
+  .print-kv-table td {
+    display: table-cell !important;
+  }
+
+  .print-kv-table th {
+    width: 17% !important;
+  }
+
+  .print-kv-table td {
+    width: auto !important;
+  }
+
+  .print-kv-table th,
+  .print-kv-table td,
+  .print-data-table th,
+  .print-data-table td {
+    padding: 6px 8px;
+    font-size: 9pt;
+  }
+
+  .print-signatures {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sign-left {
+    text-align: left !important;
+  }
+
+  .print-sign-right {
+    text-align: right !important;
+    margin-left: auto !important;
+  }
+
+  .print-table-wrap {
+    overflow: visible !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 0 !important;
+  }
+
+  .print-rekap-table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .print-rekap-table th,
+  .print-rekap-table td {
+    padding: 6px 7px !important;
+    font-size: 8.5pt !important;
+    border-right: 1px solid #cbd5e1 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+
+  .print-rekap-table .col-kode,
+  .print-rekap-table .col-lembaga,
+  .print-rekap-table .col-waktu,
+  .print-rekap-table .col-lokasi,
+  .print-rekap-table .col-pihak,
+  .print-rekap-table .col-status {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .print-case-block,
+  .print-recipient,
+  tr {
+    break-inside: avoid;
+  }
+}

@@ -93,7 +93,7 @@ layout_start('Dashboard'); ?>
       <h2>Visualisasi Data Laporan</h2>
       <p class="muted">
         Analisis laporan berdasarkan jenis kekerasan,
-        urgensi, status, wilayah, dan periode.
+        urgensi, status, dan wilayah.
       </p>
     </div>
   </div>

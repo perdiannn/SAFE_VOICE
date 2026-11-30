@@ -17,7 +17,7 @@ function layout_start(string $title, string $width = ''): void
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e(url('assets/css/safevoice.css?v=admin-table-mobile20261110')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/safevoice.css?v=cetak-1page-sig-20261127')) ?>">
   </head>
 
   <body class="theme-<?= $theme ?>">
@@ -49,6 +49,7 @@ function layout_start(string $title, string $width = ''): void
                 <a href="<?= e(url('admin/dashboard.php')) ?>" class="<?= $on('dashboard.php') ?>">Dashboard</a>
                 <a href="<?= e(url('admin/laporan.php')) ?>" class="<?= ($cur === 'laporan.php' || $cur === 'detail.php') && !$dar ? 'on' : '' ?>">Laporan Masuk</a>
                 <a href="<?= e(url('admin/laporan.php?urgensi=Darurat')) ?>" class="<?= $cur === 'laporan.php' && $dar ? 'on' : '' ?>">Laporan Darurat</a>
+                <a href="<?= e(url('admin/cetak.php')) ?>" class="<?= $on('cetak.php') ?>">Cetak Laporan</a>
               <?php else: ?>
                 <a href="<?= e(url('pelapor/riwayat.php')) ?>" class="<?= in_array($cur, ['riwayat.php', 'detail.php']) ? 'on' : '' ?>">Riwayat Laporan</a>
                 <a href="<?= e(url('lapor.php')) ?>" class="<?= $on('lapor.php') ?>">Buat Laporan</a>

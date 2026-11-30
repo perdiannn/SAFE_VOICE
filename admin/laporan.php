@@ -38,6 +38,9 @@ layout_start('Laporan masuk');
             Baris bergaris merah adalah laporan darurat.
         </p>
     </div>
+    <div>
+        <a class="btn ghost" href="<?= e(url('admin/cetak.php')) ?>">Preview &amp; Cetak Laporan</a>
+    </div>
 </div>
 
 <!-- FORM PENCARIAN DAN FILTER           -->

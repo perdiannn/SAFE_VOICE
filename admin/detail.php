@@ -266,6 +266,7 @@ layout_start($l['kode_laporan']);
                 value="teruskan">
             <h3>Teruskan ke pihak berwenang</h3>
             <select
+                id="id_lembaga_select"
                 name="id_lembaga"
                 aria-label="Lembaga tujuan"
                 required>
@@ -276,20 +277,55 @@ layout_start($l['kode_laporan']);
                 <?php endforeach; ?>
             </select>
 
-            <button class="btn mt" type="submit">
-                Teruskan laporan
-            </button>
+            <div class="detail-forward-actions mt">
+                <button class="btn" type="submit">
+                    Teruskan laporan
+                </button>
+                <?php $firstLembagaId = $lembaga ? (int) $lembaga[0]['id_lembaga'] : 0; ?>
+                <a
+                    id="btn-preview-lembaga"
+                    class="btn ghost"
+                    data-base-url="<?= e(url('admin/cetak.php?id_laporan=' . $id)) ?>"
+                    href="<?= e(url('admin/cetak.php?id_laporan=' . $id . ($firstLembagaId ? '&id_lembaga=' . $firstLembagaId : ''))) ?>">
+                    Preview &amp; cetak
+                </a>
+            </div>
 
             <!-- RIWAYAT PENERUSAN -->
-            <?php foreach (PenerusanLaporan::byLaporan($id) as $p): ?>
-                <p class="small muted">
-                    Diteruskan ke
-                    <?= e($p['nama_lembaga']) ?>
-                    pada
-                    <?= e(tgl($p['waktu_diteruskan'], true)) ?>
-                </p>
-            <?php endforeach; ?>
+            <?php $riwayatPenerusan = PenerusanLaporan::byLaporan($id); ?>
+            <?php if ($riwayatPenerusan): ?>
+                <div class="forward-history mt">
+                    <?php foreach ($riwayatPenerusan as $p): ?>
+                        <div class="forward-history-item">
+                            <span class="small muted">
+                                Diteruskan ke
+                                <strong><?= e($p['nama_lembaga']) ?></strong>
+                                pada
+                                <?= e(tgl($p['waktu_diteruskan'], true)) ?>
+                            </span>
+                            <a
+                                class="forward-print-link"
+                                href="<?= e(url('admin/cetak.php?id_penerusan=' . (int) $p['id_penerusan'])) ?>">
+                                Preview &amp; Cetak
+                            </a>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </form>
+        <script>
+            (function () {
+                var sel = document.getElementById('id_lembaga_select');
+                var btn = document.getElementById('btn-preview-lembaga');
+                if (!sel || !btn) return;
+                function syncPreviewHref() {
+                    var base = btn.getAttribute('data-base-url');
+                    btn.setAttribute('href', base + '&id_lembaga=' + encodeURIComponent(sel.value));
+                }
+                sel.addEventListener('change', syncPreviewHref);
+                syncPreviewHref();
+            })();
+        </script>
 
         <!-- RIWAYAT PERUBAHAN STATUS -->
         <div class="card">
